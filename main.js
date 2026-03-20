@@ -50,19 +50,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function generateLottoNumbers() {
         ballContainer.innerHTML = '';
-        const numbers = new Set();
-        while (numbers.size < 6) {
-            numbers.add(Math.floor(Math.random() * 45) + 1);
+        for (let i = 0; i < 5; i++) {
+            const row = document.createElement('div');
+            row.className = 'ball-row';
+            const numbers = new Set();
+            while (numbers.size < 6) {
+                numbers.add(Math.floor(Math.random() * 45) + 1);
+            }
+
+            const sortedNumbers = Array.from(numbers).sort((a, b) => a - b);
+
+            sortedNumbers.forEach(number => {
+                const lottoBall = document.createElement('lotto-ball');
+                lottoBall.setAttribute('number', number);
+                lottoBall.setAttribute('color', getBallColor(number));
+                row.appendChild(lottoBall);
+            });
+            ballContainer.appendChild(row);
         }
-
-        const sortedNumbers = Array.from(numbers).sort((a, b) => a - b);
-
-        sortedNumbers.forEach(number => {
-            const lottoBall = document.createElement('lotto-ball');
-            lottoBall.setAttribute('number', number);
-            lottoBall.setAttribute('color', getBallColor(number));
-            ballContainer.appendChild(lottoBall);
-        });
     }
 
     function getBallColor(number) {

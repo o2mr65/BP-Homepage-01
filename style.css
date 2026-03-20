@@ -52,9 +52,16 @@ h1 {
 
 .ball-container {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.ball-row {
+    display: flex;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 20px;
 }
 
 .lotto-ball {
